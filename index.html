@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phonics Resources</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #0f0e0c;
+    --paper:  #faf7f2;
+    --cream:  #f0ebe0;
+    --rule:   #d8d0c2;
+    --red:    #c0392b;
+    --teal:   #1a7a70;
+    --amber:  #b5860d;
+    --blue:   #2563a8;
+    --muted:  #7a7268;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── grain overlay ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  /* ── ruled-paper lines ── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 31px,
+      var(--rule) 31px, var(--rule) 32px
+    );
+    opacity: 0.35;
+  }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 56px 0 40px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 48px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+  }
+
+  .header-left {}
+
+  .repo-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .repo-label::before {
+    content: '';
+    display: inline-block; width: 20px; height: 1.5px; background: var(--muted);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 4.8rem);
+    font-weight: 900; line-height: 0.95;
+    letter-spacing: -1px;
+  }
+
+  .tagline {
+    margin-top: 14px; font-size: 1rem; color: var(--muted);
+    font-weight: 500; max-width: 380px; line-height: 1.6;
+  }
+
+  .header-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  }
+  .stat-pill {
+    background: var(--cream); border: 1px solid var(--rule);
+    border-radius: 4px; padding: 5px 14px;
+    font-size: 0.8rem; font-weight: 600; color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .stat-pill strong { color: var(--ink); }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    letter-spacing: 0.2px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+    margin-bottom: 52px;
+  }
+
+  .card {
+    background: white;
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px 24px 20px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex; flex-direction: column; gap: 10px;
+    transition: all 0.18s;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--rule);
+    transition: background 0.18s;
+  }
+  .card:hover {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+    box-shadow: 4px 6px 0 var(--ink);
+  }
+  .card:hover::before { background: var(--ink); }
+
+  .card.c-red::before    { background: var(--red); }
+  .card.c-teal::before   { background: var(--teal); }
+  .card.c-amber::before  { background: var(--amber); }
+  .card.c-blue::before   { background: var(--blue); }
+  .card:hover.c-red      { box-shadow: 4px 6px 0 var(--red); border-color: var(--red); }
+  .card:hover.c-teal     { box-shadow: 4px 6px 0 var(--teal); border-color: var(--teal); }
+  .card:hover.c-amber    { box-shadow: 4px 6px 0 var(--amber); border-color: var(--amber); }
+  .card:hover.c-blue     { box-shadow: 4px 6px 0 var(--blue); border-color: var(--blue); }
+
+  .card-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 12px;
+  }
+  .card-icon {
+    width: 42px; height: 42px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+    border: 1.5px solid var(--rule);
+    background: var(--cream);
+  }
+  .card-meta {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  }
+  .card-tag {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--muted);
+    background: var(--cream); border: 1px solid var(--rule);
+    border-radius: 3px; padding: 2px 8px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; line-height: 1.2;
+  }
+  .card p {
+    font-size: 0.88rem; color: var(--muted); line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 4px; padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.78rem; font-weight: 600; color: var(--muted);
+  }
+  .card-arrow {
+    font-size: 0.85rem; color: var(--muted);
+    transition: transform 0.18s, color 0.18s;
+  }
+  .card:hover .card-arrow {
+    transform: translateX(4px);
+    color: var(--ink);
+  }
+
+  /* Book tags on assessment card */
+  .book-dots {
+    display: flex; gap: 4px; flex-wrap: wrap; margin-top: -2px;
+  }
+  .bdot {
+    padding: 2px 8px; border-radius: 3px; font-size: 0.68rem;
+    font-weight: 700; letter-spacing: 0.3px; color: white;
+  }
+  .bd1 { background: var(--red); }
+  .bd2 { background: var(--teal); }
+  .bd3 { background: var(--amber); }
+  .bd4 { background: var(--blue); }
+
+  /* ── PLACEHOLDER CARDS ── */
+  .card.placeholder {
+    border-style: dashed; background: transparent;
+    pointer-events: none; opacity: 0.45;
+  }
+  .card.placeholder::before { background: transparent !important; }
+  .placeholder-label {
+    font-size: 0.8rem; font-weight: 600; color: var(--muted);
+    letter-spacing: 0.5px; margin-top: auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding-top: 32px; border-top: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    font-size: 0.8rem; color: var(--muted); font-weight: 500;
+  }
+  footer a {
+    color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.15s;
+  }
+  footer a:hover { color: var(--ink); }
+  .gh-icon {
+    width: 16px; height: 16px;
+    fill: currentColor;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.30s; }
+
+  @media (max-width: 520px) {
+    header { padding: 36px 0 28px; }
+    .header-right { display: none; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="repo-label">github.com/phonics</div>
+      <h1>Phonics<br>Resources</h1>
+      <p class="tagline">Online tools and assessments for early readers and their teachers.</p>
+    </div>
+    <div class="header-right">
+      <div class="stat-pill">
+        <svg class="gh-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        Repository
+      </div>
+      <div class="stat-pill">Last updated: <strong id="lastUpdated"></strong></div>
+    </div>
+  </header>
+
+  <!-- ASSESSMENTS -->
+  <div class="section-title">Assessments</div>
+
+  <div class="card-grid">
+
+    <!-- Jolly Phonics Oral Assessment -->
+    <a href="jolly-phonics-assessment.html" class="card c-red">
+      <div class="card-top">
+        <div class="card-icon">📋</div>
+        <div class="card-meta">
+          <span class="card-tag">Oral · Kindergarten</span>
+        </div>
+      </div>
+      <h3>Jolly Phonics Oral Assessment</h3>
+      <p>One-to-one oral assessment covering letter sounds and word reading. One question per page with large student-facing display. Produces a scored report.</p>
+      <div class="book-dots">
+        <span class="bdot bd1">Book 1</span>
+        <span class="bdot bd2">Book 2</span>
+        <span class="bdot bd3">Book 3</span>
+        <span class="bdot bd4">Book 4</span>
+      </div>
+      <div class="card-footer">
+        <span>s · a · t · i · p · n · c/k · e · h · r · m · d · g · o · u · l · f · b · ai · j · oa · ie · ee · or</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Placeholder for future -->
+    <div class="card placeholder">
+      <div class="card-icon" style="font-size:1rem;color:var(--muted)">+</div>
+      <h3 style="color:var(--muted)">More assessments</h3>
+      <p>Future assessments will appear here.</p>
+      <div class="placeholder-label">Coming soon</div>
+    </div>
+
+  </div>
+
+  <!-- ACTIVITIES (ready for future files) -->
+  <div class="section-title">Activities &amp; Worksheets</div>
+
+  <div class="card-grid">
+    <div class="card placeholder">
+      <div class="card-icon" style="font-size:1rem;color:var(--muted)">+</div>
+      <h3 style="color:var(--muted)">Activities</h3>
+      <p>Blending games, word sorting, and printable worksheets will be added here.</p>
+      <div class="placeholder-label">Coming soon</div>
+    </div>
+    <div class="card placeholder">
+      <div class="card-icon" style="font-size:1rem;color:var(--muted)">+</div>
+      <h3 style="color:var(--muted)">Worksheets</h3>
+      <p>Printable phonics worksheets will appear here.</p>
+      <div class="placeholder-label">Coming soon</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Phonics Resources · Kindergarten</span>
+    <a href="https://github.com/phonics" target="_blank" rel="noopener">
+      <svg class="gh-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+      github.com/phonics
+    </a>
+  </footer>
+
+</div>
+
+<script>
+  // Set last updated date dynamically
+  document.getElementById('lastUpdated').textContent =
+    new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+</script>
+</body>
+</html>
